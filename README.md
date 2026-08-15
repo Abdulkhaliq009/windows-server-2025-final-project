@@ -32,7 +32,7 @@ A complete enterprise IT infrastructure built for a fictional company ("TechWork
 - [`Remote Desktop Services.txt`](./Remote%20Desktop%20Services.txt)
 - [`Add a printer.txt`](./Add%20a%20printer.txt)
 - [`Windows Admin Center.txt`](./Windows%20Admin%20Center.txt)
-- `New folder/` — setup screenshots
+- `screenshots/` — setup screenshots
 
 ## Summary
 
