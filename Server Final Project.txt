@@ -1,0 +1,278 @@
+# Windows Server 2025 Final Project Documentation
+
+## DCI (Digital Career Institute)
+
+---
+
+## 1. Project Overview
+
+This project involved designing, configuring, and deploying a complete enterprise IT infrastructure for a fictional company using Windows Server 2025 and Windows 11.
+
+The goal was to simulate a real-world corporate environment with Active Directory, networking services, virtualization, storage management, security, and high availability solutions.
+
+---
+
+## 2. Environment Setup
+
+### Infrastructure Components
+
+* Domain Controller: TW-DC01
+* Client Machine: TW-CLIENT01 (Windows 11)
+* Cluster Nodes: TW-CL1, TW-CL2
+* Storage Server: TW-STOR1
+
+### Domain Information
+
+* Domain Name: techwork.local
+* IP Range: 192.168.100.0/24
+* Server Static IP: 192.168.100.10
+
+---
+
+## 3. Active Directory Configuration
+
+### Tasks Completed
+
+* Installed Active Directory Domain Services (AD DS)
+* Configured DNS and DHCP
+* Created Organizational Units (OUs):
+
+  * TW-Mitarbeiter
+  * TW-Gruppen
+  * TW-Computer
+
+### User Accounts
+
+* m.huber (Management)
+* t.berger (IT Administration)
+* s.wagner (Accounting)
+
+### Security Groups
+
+* GG_Geschaeftsfuehrung
+* GG_IT_Admin
+* GG_Buchhaltung
+* GG_Alle_Mitarbeiter
+
+### Group Memberships
+
+* m.huber → GG_Geschaeftsfuehrung, GG_Alle_Mitarbeiter
+* t.berger → GG_IT_Admin, GG_Alle_Mitarbeiter
+* s.wagner → GG_Buchhaltung, GG_Alle_Mitarbeiter
+
+---
+
+## 4. File Sharing & Permissions
+
+### Shared Folders
+
+* D:\Freigaben\Geschaeftsfuehrung
+* D:\Freigaben\IT
+* D:\Freigaben\Buchhaltung
+* D:\Freigaben\Alle
+
+### NTFS Permissions
+
+* Management: Full Control
+* IT: Full Control
+* Accounting: Modify (restricted access to others)
+* General Users: Read & Execute
+
+### Testing
+
+* Verified access control using domain user accounts
+* Confirmed permission enforcement via client login
+
+---
+
+## 5. Group Policy (GPO)
+
+### Configuration
+
+* GPO Name: GPO-TW-Desktop
+* Linked to: TW-Computer OU
+
+### Policy Applied
+
+* Standard desktop wallpaper enforced via network path
+
+### Result
+
+* Wallpaper successfully applied to Windows 11 client
+
+---
+
+## 6. Storage & RAID Configuration
+
+### Storage Spaces
+
+* Pool Name: Pool-TW-Daten
+* Virtual Disk: VDisk-Mirror (Mirror Layout)
+
+### Purpose
+
+* High availability storage
+* Data redundancy protection
+
+---
+
+## 7. Security Configuration
+
+### BitLocker
+
+* Enabled on F:\ drive
+* Password authentication configured
+* Recovery key saved
+
+### EFS Encryption
+
+* File: D:\efs-vertraulich.txt
+* Encryption enabled via file properties
+* Verified green file indicator in Explorer
+
+---
+
+## 8. Data Deduplication
+
+### Configuration
+
+* Enabled on E:\ drive
+* Usage Type: File Server
+
+### Test
+
+* Copied multiple duplicate files
+* Ran optimization job using PowerShell
+* Verified deduplication status successfully
+
+---
+
+## 9. File Server Resource Manager (FSRM)
+
+### Configuration
+
+* Quota Template: TW-Buchhaltung-Quota
+* Limit: 0.5 MB (Hard Quota)
+* Applied to: Buchhaltung folder
+
+### Result
+
+* Quota enforcement tested successfully
+
+---
+
+## 10. IIS Web Server
+
+### Setup
+
+* IIS installed on TW-DC01
+* Custom index.html created
+
+### Access
+
+* [http://TW-DC01:8080](http://TW-DC01:8080)
+* Local and client access verified
+
+---
+
+## 11. Remote Desktop Services (RDS)
+
+### Configuration
+
+* RDS deployed using wizard
+* Users added to Remote Desktop Users group
+
+### Access Test
+
+* m.huber and t.berger successfully logged in via mstsc
+
+---
+
+## 12. Print Server
+
+### Setup
+
+* Print Server role installed
+* TCP/IP printer added
+* Printer: TW-Drucker-01
+
+### Testing
+
+* Shared printer successfully accessed from client machine
+
+---
+
+## 13. Windows Admin Center
+
+### Configuration
+
+* Installed on TW-DC01
+* Added TW-DC01 and TW-CLIENT01
+
+### Monitoring
+
+* CPU, RAM, storage, and event logs verified
+
+---
+
+## 14. Backup Configuration
+
+### Windows Server Backup
+
+* Manual backup created for D:\Freigaben
+* Destination: E:\Backup
+
+### Scheduled Backup
+
+* Daily schedule configured at 23:00
+* Backup status verified successfully
+
+---
+
+## 15. Failover Cluster (Advanced)
+
+### Configuration
+
+* Cluster Name: TW-CLUSTER
+* IP: 192.168.100.25
+
+### Components
+
+* TW-CL1 and TW-CL2 joined to cluster
+* Shared storage configured via iSCSI
+* CSV (Cluster Shared Volume) created
+
+### Testing
+
+* Failover test performed successfully
+* Services moved between nodes without downtime
+
+---
+
+## 16. Hyper-V & Live Migration
+
+### Configuration
+
+* Hyper-V installed on cluster nodes
+* Virtual machines created and managed
+* Live Migration enabled
+
+### Testing
+
+* Successfully migrated running VM from TW-CL1 to TW-CL2
+* No service interruption observed
+
+---
+
+## 17. Conclusion
+
+This project demonstrates a complete enterprise-level IT infrastructure including:
+
+* Identity management
+* Networking services
+* Storage and security
+* Virtualization
+* High availability
+* Backup and disaster recovery
+
+It significantly improved practical skills in Windows Server administration and enterprise system design.

@@ -1,0 +1,18 @@
+
+Install FSRM feature
+Server Manager → Add Roles and Features → Role Services under File and Storage Services → File Server Resource Manager → install
+2
+Open FSRM console
+Server Manager → Tools → File Server Resource Manager
+3
+Create quota template TW-Buchhaltung-Quota
+FSRM → Quota Management → Quota Templates → right-click → Create Quota Template → name: TW-Buchhaltung-Quota → Space limit: 500 KB → Hard quota → Add threshold at 60%
+4
+Configure 60% notification threshold
+In the template wizard click Add → Threshold: 60% → set an Event Log notification message → OK
+5
+Apply quota to D:\Freigaben\Buchhaltung
+FSRM → Quota Management → Quotas → right-click → Create Quota → Path: D:\Freigaben\Buchhaltung → Derive from template → TW-Buchhaltung-Quota → Create
+6
+Test by exceeding the quota
+Copy files into D:\Freigaben\Buchhaltung until you reach 500 KB. A hard quota will block further writes.

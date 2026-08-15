@@ -1,0 +1,34 @@
+ Advanced task — requires 3 additional VMs: TW-CL1 (192.168.100.21), TW-CL2 (192.168.100.22), TW-STOR1 (192.168.100.30).
+1
+Set static IPs on all three VMs
+TW-CL1: 192.168.100.21 | TW-CL2: 192.168.100.22 | TW-STOR1: 192.168.100.30 | DNS: 192.168.100.10
+2
+Join TW-CL1 and TW-CL2 to techwork.local domain
+On each VM: Settings → System → About → Rename this PC (Advanced) → Change → Domain: techwork.local → restart
+3
+Install Failover Clustering and File Server on CL1 and CL2
+On each node: Server Manager → Add Roles and Features → Failover Clustering + File Server → install
+4
+On TW-STOR1: install iSCSI Target Server
+Server Manager → Add Roles and Features → iSCSI Target Server (under File and Storage Services) → install
+5
+Create iSCSI virtual disk on STOR1
+Server Manager → File and Storage Services → iSCSI → Launch iSCSI Virtual Disk Wizard → size 10 GB → create new iSCSI target → name it TW-Cluster-Target → allow access for CL1 and CL2 IPs
+6
+Connect CL1 and CL2 to the iSCSI target
+On each node: open iSCSI Initiator → Discovery tab → add 192.168.100.30 → Targets tab → connect to the target
+7
+Initialize shared disk on CL1
+On CL1: Disk Management → new disk should appear offline → Online → Initialize → create simple volume. Do NOT format on CL2.
+8
+Create the cluster on CL1
+On CL1: open Failover Cluster Manager → Create Cluster → add CL1 and CL2 → run validation → cluster name: TW-CLUSTER → IP: 192.168.100.25 → finish
+9
+Add the shared disk as Cluster Shared Volume
+Failover Cluster Manager → Storage → Disks → right-click the shared disk → Add to Cluster Shared Volumes
+10
+Add highly available File Server role
+Failover Cluster Manager → Roles → Configure Role → File Server → File Server for general use → provide name and IP → finish
+11
+Test failover
+Note which node owns the File Server role → shut down that VM → verify in Failover Cluster Manager that the role moves to the other node → confirm the shared folder is still accessible

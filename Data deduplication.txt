@@ -1,0 +1,20 @@
+Install Data Deduplication feature
+Server Manager → Manage → Add Roles and Features → Features → Data Deduplication → install
+2
+Enable deduplication on E:\
+Server Manager → File and Storage Services → Volumes → right-click E:\ → Configure Data Deduplication → Usage type: General purpose file server → Save Settings
+3
+Copy at least 5 identical files to E:\
+Copy the same file (e.g. a text or image) five or more times into E:\ — identical content is required for dedup to find savings
+4
+Run deduplication job manually via PowerShell
+Open PowerShell as admin on TW-DC01:
+5
+Execute: Start-DedupJob -Volume 'E:' -Type Optimization
+Type the command and press Enter. Wait for the job to complete (may take a minute).
+6
+Check deduplication status
+Run: Get-DedupStatus — review the saved space and dedup ratio output
+7
+Take screenshots
+Screenshot of deduplication enabled in Server Manager + PowerShell output of Get-DedupStatus

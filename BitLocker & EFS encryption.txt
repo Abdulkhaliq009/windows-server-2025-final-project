@@ -1,0 +1,28 @@
+
+1
+Add a third virtual disk (10 GB) in your hypervisor
+Edit TW-DC01 VM → add 10 GB disk → boot. Initialize it in Server Manager → Disks.
+2
+Format the new disk as F:\
+Server Manager → Volumes → New Volume → assign letter F → NTFS → complete
+3
+Enable BitLocker on F:\
+Open Control Panel → System and Security → BitLocker Drive Encryption → click 'Turn on BitLocker' next to F:\
+4
+Choose password unlock method
+Select 'Use a password to unlock this drive' → enter a strong password → Next
+5
+Save the recovery key
+Choose 'Save to a file' or 'Print the recovery key' → save it → Next → choose encryption mode → Start encrypting
+6
+Create F:\bitlocker-test.txt
+Once encrypted, open Notepad → save a test file to F:\bitlocker-test.txt
+7
+Create D:\efs-vertraulich.txt
+Open Notepad → save a file to D:\efs-vertraulich.txt
+8
+Enable EFS on the file
+Right-click D:\efs-vertraulich.txt → Properties → Advanced → tick 'Encrypt contents to secure data' → OK → Apply → OK
+9
+Verify EFS green filename in Explorer
+In File Explorer navigate to D:\ — the filename efs-vertraulich.txt should appear in green

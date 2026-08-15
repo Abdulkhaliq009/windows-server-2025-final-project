@@ -1,0 +1,20 @@
+Install Windows Server Backup feature
+Server Manager → Add Roles and Features → Features → Windows Server Backup → install
+2
+Open Windows Server Backup
+Server Manager → Tools → Windows Server Backup
+3
+Run a manual backup
+Windows Server Backup → Local Backup → Backup Once → Different options → Next
+4
+Select source: D:\Freigaben
+Backup configuration → Custom → Add Items → select D:\Freigaben → Next
+5
+Select destination: E:\Backup
+Destination type → Local drives → choose E:\ → create folder Backup on E:\ first if needed → Next → Backup
+6
+Wait for backup to complete
+Monitor the progress bar — status should show 'Backup completed successfully'
+7
+Create a scheduled backup
+Windows Server Backup → Backup Schedule → Custom → Add Items D:\Freigaben → Once daily → time: 11:00 PM → Local drive E:\Backup → Finish

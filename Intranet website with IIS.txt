@@ -1,0 +1,20 @@
+Intranet website with IIS
+1
+Install IIS role
+Server Manager → Add Roles and Features → Server Roles → Web Server (IIS) → install with default role services
+2
+Create the HTML file
+Open Notepad → create a page with company name and welcome message → save as C:\inetpub\wwwroot\index.html
+3
+Change IIS site port to 8080
+Open IIS Manager (inetmgr) → Sites → Default Web Site → Bindings → Edit → change port from 80 to 8080 → OK
+4
+Test locally on server
+Open Edge on TW-DC01 → navigate to http://localhost:8080 — your page should appear
+5
+Allow port 8080 through firewall
+Open Windows Defender Firewall → Advanced Settings → Inbound Rules → New Rule → Port → TCP 8080 → Allow → name it IIS-8080
+6
+Test from TW-CLIENT01
+On the client open Edge → navigate to http://TW-DC01:8080 or http://192.168.100.10:8080 — same page should load
+7

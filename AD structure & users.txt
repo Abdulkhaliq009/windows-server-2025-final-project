@@ -1,0 +1,31 @@
+AD structure & users
+1
+Open Active Directory Users and Computers
+Server Manager → Tools → Active Directory Users and Computers
+2
+Create OU: TW-Mitarbeiter
+Right-click domain techwork.local → New → Organizational Unit → name it TW-Mitarbeiter
+3
+Create OU: TW-Gruppen
+Same as above — right-click domain → New → Organizational Unit → TW-Gruppen
+4
+Create OU: TW-Computer
+Same process → TW-Computer
+5
+Create security group GG_Geschaeftsfuehrung
+Right-click TW-Gruppen → New → Group → name GG_Geschaeftsfuehrung → Group scope: Global, Group type: Security
+6
+Create groups GG_IT_Admin, GG_Buchhaltung, GG_Alle_Mitarbeiter
+Repeat the same process for each group inside TW-Gruppen
+7
+Move users to TW-Mitarbeiter OU
+Right-click m.huber → Move → TW-Mitarbeiter. Repeat for t.berger and s.wagner
+8
+Add m.huber to GG_Geschaeftsfuehrung + GG_Alle_Mitarbeiter
+Double-click m.huber → Member Of tab → Add → type GG_Geschaeftsfuehrung → OK. Repeat for GG_Alle_Mitarbeiter
+9
+Add t.berger to GG_IT_Admin + GG_Alle_Mitarbeiter
+Same process as above with t.berger
+10
+Add s.wagner to GG_Buchhaltung + GG_Alle_Mitarbeiter
+Same process with s.wagner

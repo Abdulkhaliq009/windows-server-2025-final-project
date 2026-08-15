@@ -1,0 +1,24 @@
+1
+Create folder D:\Freigaben
+Open File Explorer → D: drive → right-click → New Folder → name it Freigaben
+2
+Create subfolders
+Inside D:\Freigaben create: Geschaeftsfuehrung, IT, Buchhaltung, Alle. Add 2–3 test files in each.
+3
+Share each folder
+Right-click each folder → Properties → Sharing tab → Advanced Sharing → tick 'Share this folder'. Set share permissions to Everyone: Read for now.
+4
+Set NTFS permissions on Geschaeftsfuehrung
+Right-click → Properties → Security → Edit → Add GG_Geschaeftsfuehrung → Full Control. Remove Everyone.
+5
+Set NTFS permissions on IT
+GG_IT_Admin → Full Control. Remove Everyone.
+6
+Set NTFS permissions on Buchhaltung
+Add GG_Buchhaltung → Modify. Add GG_Geschaeftsfuehrung → Read. Remove Everyone.
+7
+Set NTFS permissions on Alle
+Add GG_Alle_Mitarbeiter → Read & Execute. Remove Everyone.
+8
+Test from TW-CLIENT01 as s.wagner
+Log in as TECHWORK\s.wagner → open Run → \\TW-DC01 → try opening Buchhaltung (should work) and Geschaeftsfuehrung (should be denied)

@@ -1,0 +1,16 @@
+Use the RDS Deployment Wizard — not standard role-based installation.
+1
+Install RDS via deployment wizard
+Server Manager → Manage → Add Roles and Features → choose 'Remote Desktop Services installation' → Quick Start → Session-based desktop deployment → select TW-DC01 → Deploy
+2
+Add m.huber and t.berger to Remote Desktop Users group
+Server Manager → Tools → Computer Management → Local Users and Groups → Groups → Remote Desktop Users → Add → type TECHWORK\m.huber and TECHWORK\t.berger
+3
+Allow RDP through firewall (if needed)
+Windows Defender Firewall → Advanced Settings → Inbound Rules → verify 'Remote Desktop - User Mode (TCP-In)' is enabled
+4
+Test RDP from TW-CLIENT01
+On the client: Start → search mstsc → open Remote Desktop Connection → Computer: TW-DC01 → Connect → login as TECHWORK\m.huber
+5
+Verify remote session works
+You should see the TW-DC01 desktop in a remote window. Confirm the username shown in the session.

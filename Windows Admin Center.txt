@@ -1,0 +1,17 @@
+Download Windows Admin Center
+On TW-DC01 open Edge → go to https://aka.ms/WACDownload → download the .msi installer
+2
+Run the installer
+Double-click the .msi → accept license → choose port (default 443) → install. Takes a few minutes.
+3
+Open WAC in browser
+Open Edge → navigate to https://localhost (accept the self-signed certificate warning) — WAC dashboard appears
+4
+Add TW-DC01 as a managed server
+WAC → Add → Server → type TW-DC01 → Add
+5
+Add TW-CLIENT01 as a managed server
+WAC → Add → Server → type TW-CLIENT01 → Add
+6
+Explore server details
+Click TW-DC01 → explore Overview (CPU/RAM), Events, Storage — verify metrics load correctly

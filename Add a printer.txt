@@ -1,0 +1,20 @@
+Install Print Server role
+Server Manager → Add Roles and Features → Server Roles → Print and Document Services → Print Server → install
+2
+Open Print Management console
+Server Manager → Tools → Print Management
+3
+Add TCP/IP printer
+Print Management → Print Servers → TW-DC01 → Printers → right-click → Add Printer → Add a TCP/IP or Web Services Printer → IP: 192.168.100.200
+4
+Set printer name and driver
+Printer name: TW-Drucker-01 → select driver: Generic / Text Only → finish wizard
+5
+Share the printer
+Right-click TW-Drucker-01 → Printer Properties → Sharing tab → tick 'Share this printer' → Share name: TW-Drucker-01 → OK
+6
+Connect from TW-CLIENT01
+On client: open Run → type \\TW-DC01 → press Enter → double-click TW-Drucker-01 to install the shared printer
+7
+Verify printer in Devices and Printers
+On client: Settings → Devices → Printers & scanners — TW-Drucker-01 should appear

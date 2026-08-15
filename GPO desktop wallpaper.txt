@@ -1,0 +1,23 @@
+Copy a .jpg image to the Netlogon share
+Place background.jpg in C:\Windows\SYSVOL\sysvol\techwork.local\scripts\ (accessible as \\TW-DC01\Netlogon\background.jpg)
+2
+Open Group Policy Management
+Server Manager → Tools → Group Policy Management
+3
+Create a new GPO named GPO-TW-Desktop
+Right-click TW-Computer OU → Create a GPO in this domain and Link it here → name it GPO-TW-Desktop
+4
+Edit the GPO
+Right-click GPO-TW-Desktop → Edit → navigate to: User Configuration → Administrative Templates → Desktop → Desktop
+5
+Configure Desktop Wallpaper policy
+Double-click 'Desktop Wallpaper' → Enabled → Wallpaper Name: \\TW-DC01\Netlogon\background.jpg → Wallpaper Style: Fill → OK
+6
+Move TW-CLIENT01 into TW-Computer OU
+In AD Users and Computers, right-click TW-CLIENT01 computer object → Move → TW-Computer
+7
+Run gpupdate on the client
+On TW-CLIENT01 open cmd as admin → type: gpupdate /force → restart if prompted
+8
+Verify wallpaper changed
+Log in as any domain user — desktop wallpaper should now show the company image
