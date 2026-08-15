@@ -11,25 +11,25 @@ A complete enterprise IT infrastructure for a fictional company ("TechWork"), de
                                 │
                                 ▼
                       ┌───────────────────┐
-                      │      TW-DC01       │  AD DS · DNS · DHCP
-                      │  192.168.100.10    │  IIS (:8080) · WAC · FSRM
-                      └─────────┬──────────┘
+                      │      TW-DC01      │  AD DS · DNS · DHCP
+                      │  192.168.100.10   │  IIS (:8080) · WAC · FSRM
+                      └─────────┬─────────┘
                                 │  techwork.local (192.168.100.0/24)
              ┌──────────────────┼──────────────────┐
              ▼                  ▼                   ▼
    ┌──────────────────┐  ┌────────────┐      ┌────────────┐
-   │   TW-CLIENT01      │  │   TW-CL1    │      │   TW-CL2    │
-   │  (Windows 11)      │  │  (Cluster)  │      │  (Cluster)  │
-   └────────────────────┘  └──────┬──────┘      └──────┬──────┘
-                                    └────────┬───────────┘
+   │   TW-CLIENT01    │  │   TW-CL1   │      │   TW-CL2   │
+   │  (Windows 11)    │  │  (Cluster) │      │  (Cluster) │
+   └──────────────────┘  └──────┬─────┘      └──────┬─────┘
+                                └────────────┬──────┘
                                              ▼
-                                   ┌───────────────────┐
-                                   │    TW-CLUSTER       │  192.168.100.25
+                                   ┌──────────────────────┐
+                                   │    TW-CLUSTER        │  192.168.100.25
                                    │  Shared CSV (iSCSI)  │  Hyper-V + Live Migration
                                    └──────────┬───────────┘
                                               ▼
                                     ┌───────────────────┐
-                                    │      TW-STOR1       │  Shared iSCSI storage
+                                    │      TW-STOR1     │  Shared iSCSI storage
                                     └───────────────────┘
 ```
 
